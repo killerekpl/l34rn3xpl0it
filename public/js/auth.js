@@ -2,7 +2,6 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  try { const s = JSON.parse(localStorage.getItem('l34rn.v1') || '{}').skin; if (s && s !== 'matrix') document.documentElement.dataset.skin = s; } catch (e) {}
   let mode = location.pathname === '/register' ? 'reg' : 'login';
   let cfg = { registration: true, invite: false };
 

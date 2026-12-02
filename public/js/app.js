@@ -18,9 +18,8 @@
     document.getElementById('prompt').textContent = `${me.username}@l34rn3xpl0it:~$`;
     try {
       const p = await (await fetch('/api/progress', { credentials: 'same-origin', cache: 'no-store' })).json();
-      const skin = L3.S.skin || 'matrix';
       Object.keys(L3.S).forEach(k => delete L3.S[k]);
-      Object.assign(L3.S, L3.defaults(), { skin }, p.l3 || {});
+      Object.assign(L3.S, L3.defaults(), p.l3 || {});
       L3.fixS(); L3.save(); L3.applySkin();
       window.RopGym.load(p.rop);
       st.textContent = '■ postęp z konta';

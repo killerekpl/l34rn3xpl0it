@@ -43,8 +43,7 @@ L3.fixS = () => { const d = L3.defaults(); for (const k of Object.keys(d)) if (S
 L3.fixS();
 L3.save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-const SKINS = ['matrix', 'blood', 'ice', 'amber', 'neon', 'cyber', 'mono'];
-L3.applySkin = () => { const k = S.skin || 'matrix'; if (k === 'matrix') document.documentElement.removeAttribute('data-skin'); else document.documentElement.setAttribute('data-skin', k); };
+L3.applySkin = () => document.documentElement.removeAttribute('data-skin'); // tylko Matrix
 L3.applySkin();
 
 L3.MODULES = [];
@@ -66,7 +65,6 @@ L3.refreshChrome = () => {
   $('gProg').textContent = `${d}/${t}`;
   $('gMods').textContent = `${L3.MODULES.filter(m => { const s = L3.stats(m); return s.total && s.done === s.total; }).length}/${L3.MODULES.length}`;
   $('unlockAll').checked = !!S.unlock;
-  $('skins').innerHTML = SKINS.map(k => `<button class="tab ${k === (S.skin || 'matrix') ? 'on' : ''}" data-skin="${k}">${k}</button>`).join('');
   const id = (location.hash || '#home').slice(1);
   const known = L3.MODULES.find(m => m.id === id) || L3.VIEWS[id];
   $('mtabs').innerHTML = `<a class="mt ${id === 'home' || !known ? 'on' : ''}" href="#home">HOME</a>` + L3.MODULES.map(m => `<a class="mt ${m.id === id ? 'on' : ''}" href="#${m.id}" title="${esc(m.title)}">${esc(m.tag)}</a>`).join('') + (L3.NAV || []).filter(n => !n.hidden).map(n => `<a class="mt xt ${n.id === id ? 'on' : ''}" href="#${n.id}">${esc(n.t)}</a>`).join('');
@@ -200,7 +198,6 @@ L3.route = route;
 // ---------- events ----------
 document.addEventListener('click', e => {
   const t = e.target;
-  const sk = t.closest('[data-skin]'); if (sk) { S.skin = sk.dataset.skin; L3.save(); L3.applySkin(); L3.refreshChrome(); return; }
   if (L3.view !== 'lesson') return;
   const pill = t.closest('#lpills .lv'); if (pill) { const i = +pill.dataset.i; if (unlocked(cur.m, i)) loadLvl(i); return; }
   const k = cur.l && lkey(cur.m, cur.l), wk = cur.l && wkey();
