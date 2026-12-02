@@ -68,6 +68,7 @@ L3.refreshChrome = () => {
   const id = (location.hash || '#home').slice(1);
   const known = L3.MODULES.find(m => m.id === id) || L3.VIEWS[id];
   $('mtabs').innerHTML = `<a class="mt ${id === 'home' || !known ? 'on' : ''}" href="#home">HOME</a>` + L3.MODULES.map(m => `<a class="mt ${m.id === id ? 'on' : ''}" href="#${m.id}" title="${esc(m.title)}">${esc(m.tag)}</a>`).join('') + (L3.NAV || []).filter(n => !n.hidden).map(n => `<a class="mt xt ${n.id === id ? 'on' : ''}" href="#${n.id}">${esc(n.t)}</a>`).join('');
+  { const nav = $('mtabs'), on = nav.querySelector('.mt.on'); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2; }
 };
 function segBar(s) { const n = Math.max(s.total, 1); let h = ''; for (let i = 0; i < n; i++) h += `<i class="${i < s.done ? 'on' : ''}"></i>`; return `<span class="segbar">${h}</span>`; }
 

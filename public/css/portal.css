@@ -220,3 +220,54 @@ table.rank{width:100%;border-collapse:collapse;font-size:12px;background:var(--w
 .amc{text-align:right;color:var(--muted)}
 .amr.stuck .amn,.amr.stuck .amc{color:var(--bad)} .amr.stuck .amb i{background:var(--bad)}
 code.pwshow{font-size:14px;color:var(--warn);user-select:all;padding:0 6px}
+
+/* ---------- układ: nagłówek i telefon ---------- */
+/* nawigacja zawsze w osobnym wierszu, pod logo i loginem */
+header.tb .brand{order:1;min-width:0}
+header.tb .who{order:2;margin-left:auto}
+header.tb .mtabs{order:3;flex:1 1 100%;position:relative;border-top:1px solid var(--line-soft);padding-top:4px;margin:0 -12px;padding-inline:8px}
+.brand .sb{overflow:hidden;text-overflow:ellipsis}
+.mt.on{background:var(--hover)}
+select{background:var(--bg-deep);color:var(--warn);border:1px solid var(--line-strong);border-radius:0;padding:4px 6px;font:inherit}
+select:focus{border-color:var(--acc);outline:none}
+.pfr .ops{display:flex}
+.pfr .ops button{background:none;border:1px solid var(--line-strong);color:var(--muted2);cursor:pointer;width:28px;height:28px;margin-left:-1px;padding:0}
+.pfr .ops button:hover{color:var(--acc);border-color:var(--acc);position:relative}
+.pfr .ops button[data-op="rm"]:hover{color:var(--bad);border-color:var(--bad)}
+
+@media (max-width:900px){
+  .brand .sb{display:none}
+  /* zakładki w jednym przewijanym wierszu */
+  header.tb .mtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent 100%)}
+  header.tb .mtabs::-webkit-scrollbar{display:none}
+  .mt{white-space:nowrap;flex:none;padding:6px 10px}
+}
+@media (max-width:640px){
+  body{padding:0 !important}
+  .wrap{border-left:0;border-right:0;min-height:100vh}
+  header.tb{padding:8px 12px 0;gap:6px 10px}
+  .brand .nm{font-size:14px;letter-spacing:2px}
+  .who .wl{display:none}
+  .strip{gap:2px 12px;padding:5px 12px}
+  .strip>span:nth-child(1),.strip>span:nth-child(2){display:none}
+  .skins{margin-left:0;width:100%}
+  .hero{padding:16px 12px 10px}
+  .cards,.lgrid,#view-gym .grid,.pagebody,.amgrid{padding:6px;gap:6px}
+  .howto{padding:0 6px 6px}
+  #homeBadges{padding:6px}
+  .bdgs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .body{padding:10px}
+  .pane>h2{flex-wrap:wrap;row-gap:2px}
+  .mission h1{font-size:21px}
+  .lessonbar,.gymbar{padding:8px}
+  .lprog{min-width:0;flex:1 1 100%}
+  #lrnd{width:100%}
+  .runbar{flex-wrap:wrap}
+  .rkme{gap:6px 12px}
+  .adgrid{grid-template-columns:minmax(0,1fr)}
+  .amgrid{grid-template-columns:minmax(0,1fr)}
+  footer.cmd .note{display:none}
+  #toasts{left:8px;right:8px;max-width:none}
+}
+#homeBadges .bdgall{margin-top:6px;border:1px solid var(--line-soft);border-top:1px dashed var(--line)}
+#homeBadges .bdgall>.bdgs{padding:0 8px 8px}

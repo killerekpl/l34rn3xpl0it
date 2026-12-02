@@ -14,7 +14,7 @@
   L3.me = me;
   if (me) {
     if (me.admin) { const n = L3.NAV.find(x => x.id === 'admin'); if (n) n.hidden = false; }
-    document.getElementById('who').innerHTML = `<span>zalogowany: <b>${esc(me.username)}</b></span><button class="btn sm" id="logoutBtn">Wyloguj</button>`;
+    document.getElementById('who').innerHTML = `<span><span class="wl">zalogowany: </span><b>${esc(me.username)}</b></span><button class="btn sm" id="logoutBtn">Wyloguj</button>`;
     document.getElementById('prompt').textContent = `${me.username}@l34rn3xpl0it:~$`;
     try {
       const p = await (await fetch('/api/progress', { credentials: 'same-origin', cache: 'no-store' })).json();

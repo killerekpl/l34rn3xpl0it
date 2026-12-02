@@ -43,10 +43,15 @@ L3.syncBadges = silent => {
 L3.onProgress = () => L3.syncBadges(false);
 
 // ---------- strona główna: odznaki ----------
+let openAll = false;
 L3.onHome = () => {
   const el = $('homeBadges'); if (!el) return;
   const s = L3.summary(), got = new Set(B.earned(s));
-  el.innerHTML = `<div class="bdgtop"><span>Punkty: <b>${B.score(s)}</b></span><span>Odznaki: <b>${got.size}/${B.BADGES.length}</b></span><span>Bez podpowiedzi: <b>${s.clean}</b></span><span>Seria: <b>${s.streak} d</b></span><a class="btn sm out" href="#rank">Ranking →</a></div><div class="bdgs">${B.BADGES.map(b => `<div class="bdg ${got.has(b.id) ? 'on' : ''}" title="${esc(b.desc)}"><span class="bi">${esc(b.icon)}</span><span class="bn">${esc(b.name)}</span><span class="bd">${esc(b.desc)}</span></div>`).join('')}</div>`;
+  el.innerHTML = `<div class="bdgtop"><span>Punkty: <b>${B.score(s)}</b></span><span>Odznaki: <b>${got.size}/${B.BADGES.length}</b></span><span>Bez podpowiedzi: <b>${s.clean}</b></span><span>Seria: <b>${s.streak} d</b></span><a class="btn sm out" href="#rank">Ranking →</a></div>`;
+  const card = b => `<div class="bdg ${got.has(b.id) ? 'on' : ''}" title="${esc(b.desc)}"><span class="bi">${esc(b.icon)}</span><span class="bn">${esc(b.name)}</span><span class="bd">${esc(b.desc)}</span></div>`;
+  const mine = B.BADGES.filter(b => got.has(b.id));
+  el.innerHTML += `${mine.length ? `<div class="bdgs">${mine.map(card).join('')}</div>` : ''}<details class="box bdgall"${openAll ? ' open' : ''}><summary>${mine.length ? 'Wszystkie odznaki' : 'Odznaki do zdobycia'} (${B.BADGES.length})</summary><div class="bdgs">${B.BADGES.map(card).join('')}</div></details>`;
+  el.querySelector('.bdgall').addEventListener('toggle', e => { openAll = e.target.open; });
 };
 
 // ---------- ranking ----------
