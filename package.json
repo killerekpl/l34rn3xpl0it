@@ -1,0 +1,14 @@
+{
+  "name": "l34rn3xpl0it",
+  "version": "1.0.0",
+  "private": true,
+  "description": "L34RN3XPL0IT: interaktywny trening exploit developmentu (OSED) z kontami użytkowników",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "pm2": "pm2 start ecosystem.config.js",
+    "adduser": "node tools/adduser.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {}
+}

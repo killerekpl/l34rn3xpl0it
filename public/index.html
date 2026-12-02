@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L34RN3XPL0IT</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="tb">
+    <a class="brand" href="#home" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg><span class="nm">L34RN3XPL0IT</span><span class="sb">// trening exploit dev · OSED</span></a>
+    <nav class="mtabs" id="mtabs" aria-label="Moduły"></nav>
+    <div class="who" id="who"></div>
+  </header>
+  <div class="strip">
+    <span>CEL <span class="v">OSED / EXP-301</span></span>
+    <span>ARCH <span class="v">x86</span></span>
+    <span>LEVELE <span class="a" id="gProg">0/0</span></span>
+    <span>MODUŁY <span class="a" id="gMods">0/0</span></span>
+    <span class="dim" id="syncState"></span>
+    <span class="skins"><label><input type="checkbox" id="unlockAll"> odblokuj wszystkie</label><span class="tabs" id="skins"></span></span>
+  </div>
+
+  <!-- HOME -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <pre class="ascii-logo" id="logo" aria-label="L34RN3XPL0IT"></pre>
+      <div class="tag1">// interaktywny trening exploit developmentu</div>
+      <p>Od pierwszej instrukcji <code>mov</code> do pełnego obejścia DEP i ASLR. Każdy moduł zaczyna się od prostego zadania z wyjaśnieniem, a kolejne levele dokładają po jednym nowym triku. Wszystko dzieje się w symulatorach w przeglądarce: emulator x86, crackme, stos z payloadem, łańcuchy ROP.</p>
+      <div class="hstats" id="homeStats"></div>
+      <div class="row" id="homeGo"></div>
+    </div>
+    <div id="homeBadges"></div>
+    <div class="cards" id="cards"></div>
+    <div class="howto">
+      <section class="pane"><h2><span class="t">Jak grać</span></h2><div class="body">Każdy level ma teorię, zadanie, podpowiedzi odkrywane po jednej i rozwiązanie z wyjaśnieniem. Kolejny level odblokowuje się po zaliczeniu poprzedniego.</div></section>
+      <section class="pane"><h2><span class="t">Ścieżka OSED</span></h2><div class="body">ASM → RE → BOF → SEH → EGG → ROP → DEP. FMT, SC i WDB przydadzą się w trakcie: wycieki adresów, własny shellcode i komendy debuggera.</div></section>
+      <section class="pane"><h2><span class="t">Uczciwie</span></h2><div class="body">To uproszczone symulatory: fikcyjne moduły i adresy, wybrane instrukcje x86. Służą do zrozumienia i wyćwiczenia schematów, a prawdziwy lab z WinDbg dalej jest niezbędny.</div></section>
+    </div>
+  </section>
+
+  <!-- LESSON (generic) -->
+  <section class="view" id="view-lesson" hidden>
+    <div class="lessonbar">
+      <span class="lbt" id="lbarT"></span>
+      <nav class="lpills" id="lpills" aria-label="Levele"></nav>
+      <div class="lsel"><select id="lsel" aria-label="Wybierz level"></select></div>
+      <span id="lrnd"></span>
+      <span class="lprog" id="lprog"></span>
+    </div>
+    <div id="lwin" hidden></div>
+    <div class="lgrid">
+      <div class="col">
+        <section class="pane mission">
+          <h2><span class="t">[01] Teoria</span></h2>
+          <div class="body" id="ltheory"></div>
+          <details class="box" id="lhintBox"><summary>Podpowiedzi <span id="lhintCount" style="color:var(--muted)"></span></summary><div class="hints" id="lhints"></div></details>
+          <details class="box"><summary>Rozwiązanie + wyjaśnienie</summary><div class="sol" id="lsol"></div></details>
+        </section>
+      </div>
+      <div class="col">
+        <section class="pane" id="lwork">
+          <h2><span class="t">[02] Warsztat</span><span class="tag" id="lworkTag"></span></h2>
+          <div class="body" id="wbody"></div>
+          <div class="runbar"><button class="btn pri" id="wrun">▶ Sprawdź</button><button class="btn" id="wreset">Reset</button><span class="status" id="wstat">gotowy</span></div>
+          <div id="wout"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROP GYM -->
+  <section class="view" id="view-gym" hidden>
+    <div class="gymbar">
+      <span class="lbt" id="gymT"></span>
+      <nav class="levels" id="levels" aria-label="Levele"></nav>
+      <div class="lvsel"><select id="lvSelect" aria-label="Wybierz level"></select></div>
+      <span class="lprog" id="progTxt"></span>
+    </div>
+    <div id="winBanner" hidden></div>
+    <div class="grid">
+      <div class="col">
+        <div id="tutorial"></div>
+        <section class="pane mission">
+          <h2><span class="t">[01] Misja</span><span class="tag" id="lvTag"></span></h2>
+          <div class="body" id="mission"></div>
+          <details class="box" id="hintBox"><summary>Podpowiedzi <span id="hintCount" style="color:var(--muted)"></span></summary><div class="hints" id="hints"></div></details>
+          <details class="box" id="solBox"><summary>Rozwiązanie + wyjaśnienie</summary><div class="sol" id="sol"></div></details>
+        </section>
+        <section class="pane" id="gadgetPane">
+          <h2><span class="t">[02] Gadżety</span><span class="tag">rp++ -f libsync.dll -r 3</span></h2>
+          <div class="gl" id="gadgets"></div>
+          <div class="pf">&gt; klik = dopisz adres na koniec łańcucha (albo pod zaznaczonym wierszem)</div>
+        </section>
+      </div>
+      <div class="col">
+        <section class="pane" id="chainPane">
+          <h2><span class="t">[03] Łańcuch ROP</span><span class="tag" id="chainTag"></span></h2>
+          <div class="toolbar"><button class="btn add" id="addVal">+ wartość</button><button class="btn add" id="addJunk">+ junk 0x41414141</button><button class="btn" id="clearChain">Wyczyść</button></div>
+          <div class="chain" id="chain"></div>
+          <div id="chainMsg"></div>
+          <div class="runbar"><button class="btn pri" id="runBtn">▶ Run<span class="kbd">F5</span></button><button class="btn out" id="stepBtn">Step<span class="kbd">F10</span></button><button class="btn" id="resetBtn">Reset</button><span class="status" id="status">gotowy</span></div>
+          <details class="box"><summary>Eksport do Pythona</summary><pre class="py" id="py"></pre><div style="padding:0 12px 12px"><button class="btn sm" id="copyPy">Kopiuj</button> <span id="copyMsg" style="color:var(--muted)"></span></div></details>
+          <details class="box"><summary>Import (wklej adresy/wartości)</summary><textarea id="importTa" placeholder="np. rop += pack('&lt;L', 0x10013d1c), czyli wszystkie liczby 0x..."></textarea><div style="padding:0 12px 12px"><button class="btn sm" id="importBtn">Zastąp łańcuch</button></div></details>
+        </section>
+        <section class="pane">
+          <h2><span class="t">[04] Ściąga</span></h2>
+          <div class="legend">
+            <div><b>ret</b>: EIP = [ESP], ESP += 4. To on „skacze” do następnego gadżetu.</div>
+            <div><b>retn 0xN</b>: jak ret, ale potem ESP += N. Za <i>następnym</i> adresem daj N bajtów junku.</div>
+            <div><b>pop r</b>: r = [ESP], ESP += 4. Wartość leży w łańcuchu tuż za adresem gadżetu.</div>
+            <div><b>neg r</b>: r = −r. 0xffffffc0 → 0x00000040, bez null bajtów w payloadzie.</div>
+            <div><b>pushad</b>: pushuje EAX, ECX, EDX, EBX, ESP(oryg.), EBP, ESI, EDI.</div>
+          </div>
+        </section>
+      </div>
+      <div class="col col3">
+        <section class="pane"><h2><span class="t">[05] Rejestry</span><span class="tag" id="stepTag">krok 0</span></h2><div class="regs" id="regs"></div></section>
+        <section class="pane"><h2><span class="t">[06] Stos</span><span class="tag">dds esp-0x10</span></h2><div class="stack" id="stack"></div></section>
+        <section class="pane"><h2><span class="t">[07] Log</span></h2><div class="log" id="log"></div></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section class="view" id="view-rank" hidden>
+    <div class="lessonbar"><span class="lbt">Ranking</span><span class="dim">tylko osoby, które zgodziły się na pokazywanie w rankingu</span></div>
+    <div class="pagebody"><section class="pane"><h2><span class="t">[01] Tabela</span></h2><div id="rankBody"></div></section></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="view-admin" hidden>
+    <div class="lessonbar"><span class="lbt">Panel admina</span></div>
+    <div class="pagebody" id="adminBody"></div>
+  </section>
+
+  <footer class="cmd"><span class="pr" id="prompt">user@l34rn3xpl0it:~$</span><span>./train --osed</span><span class="cur"></span><span class="note">symulatory edukacyjne · fikcyjne moduły i adresy</span></footer>
+</div>
+<script src="/js/logo.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/asm.js"></script>
+<script src="/js/asmenc.js"></script>
+<script src="/js/payload.js"></script>
+<script src="/js/content.js"></script>
+<script src="/js/net.js"></script>
+<script src="/js/gadhunt.js"></script>
+<script src="/js/sce.js"></script>
+<script src="/js/rop.js"></script>
+<script src="/js/badges.js"></script>
+<script src="/js/social.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L34RN3XPL0IT · logowanie</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/portal.css">
+<link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+<main class="auth">
+  <pre class="ascii-logo" id="logo" aria-label="L34RN3XPL0IT"></pre>
+  <div class="tag1">// interaktywny trening exploit developmentu · OSED</div>
+
+  <section class="pane authbox">
+    <h2><span class="t" id="formTitle">[01] Logowanie</span>
+      <span class="tabs" role="tablist">
+        <button type="button" class="tab on" id="tabLogin" role="tab" aria-selected="true">login</button>
+        <button type="button" class="tab" id="tabReg" role="tab" aria-selected="false">rejestracja</button>
+      </span>
+    </h2>
+    <form class="body" id="authForm" autocomplete="on" novalidate>
+      <label><span>&gt; login</span><input name="username" id="username" autocomplete="username" required minlength="3" maxlength="24" spellcheck="false" autocapitalize="off"></label>
+      <label><span>&gt; hasło</span><input name="password" id="password" type="password" autocomplete="current-password" required></label>
+      <label class="regonly" hidden><span>&gt; powtórz hasło</span><input id="password2" type="password" autocomplete="new-password"></label>
+      <label class="regonly invite" hidden><span>&gt; kod zaproszenia</span><input id="invite" autocomplete="off" spellcheck="false"></label>
+      <div class="pwmeter regonly" hidden><i id="pwBar"></i><span id="pwTxt">min. 10 znaków</span></div>
+      <div class="amsg" id="msg" role="alert"></div>
+      <button class="btn pri" id="submitBtn" type="submit">▶ zaloguj</button>
+      <p class="fine regonly" hidden>Login: 3–24 znaki (litery, cyfry, <code>_ . -</code>). Hasło jest hashowane scryptem, a serwer trzyma tylko twój postęp w levelach.</p>
+    </form>
+  </section>
+</main>
+<footer class="cmd"><span class="pr">guest@l34rn3xpl0it:~$</span><span id="cmdTxt">./login</span><span class="cur"></span><span class="note">symulatory edukacyjne · fikcyjne moduły i adresy</span></footer>
+<script src="/js/logo.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>
