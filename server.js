@@ -127,13 +127,28 @@ function sameOrigin(req) {
 
 // ---------- pliki statyczne ----------
 const PUBLIC_PATHS = new Set(['/login.html', '/css/base.css', '/css/portal.css', '/css/auth.css', '/js/auth.js', '/js/logo.js', '/favicon.svg']);
+// Wersja zasobów = hash zawartości js/css. Dopisywana do adresów w HTML (?v=...), żeby cache
+// (przeglądarka, Cloudflare) po aktualizacji nie mieszał starych i nowych plików.
+const ASSET_V = (() => {
+  const h = crypto.createHash('sha256');
+  for (const d of ['js', 'css']) { const dir = path.join(PUBLIC_DIR, d); for (const f of fs.readdirSync(dir).sort()) h.update(f).update(fs.readFileSync(path.join(dir, f))); }
+  return h.digest('hex').slice(0, 10);
+})();
+const htmlCache = new Map();
+function serveHtml(req, res, rel) {
+  let body = htmlCache.get(rel);
+  if (!body) { body = Buffer.from(fs.readFileSync(path.join(PUBLIC_DIR, rel), 'utf8').replace(/((?:src|href)="\/(?:js|css)\/[\w.-]+\.(?:js|css))"/g, `$1?v=${ASSET_V}"`)); htmlCache.set(rel, body); }
+  res.writeHead(200, { 'Content-Type': MIME['.html'], 'Content-Length': body.length, 'Cache-Control': 'no-store' });
+  res.end(req.method === 'HEAD' ? undefined : body);
+}
 function serveFile(req, res, rel) {
   const file = path.join(PUBLIC_DIR, rel);
   if (!file.startsWith(PUBLIC_DIR + path.sep)) { res.writeHead(403); return res.end(); }
+  if (rel.endsWith('.html')) return serveHtml(req, res, rel);
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('404'); }
     const ext = path.extname(file).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': ext === '.html' ? 'no-store' : 'no-cache' });
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': 'private, no-cache' }); // private: proxy (Cloudflare) nie trzyma u siebie plików portalu
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(file).pipe(res);
   });
